@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces;
 using Infrastructure.Data;
+using Infrastructure.Extensions;
 using Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -24,6 +25,8 @@ namespace Infrastructure
 
             services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
             services.AddSingleton<IJwtService, JwtService>();
+
+            services.AddAuth(configuration);
 
             return services;
         }
