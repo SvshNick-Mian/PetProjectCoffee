@@ -20,6 +20,7 @@ if (app.Environment.IsDevelopment())
     {
         options.SwaggerEndpoint("/openapi/v1.json", "PetProjectCoffee API v1");
     });
+
 }
 
 app.UseHttpsRedirection();
