@@ -6,6 +6,6 @@ using System.Text;
 namespace Application.DTOs.Requests
 {
     public record class LoginUserRequest(
-        [Required] string Email,
-        [Required] string Password);
+        [Required] [MaxLength(100)] string Email,
+        [Required] [MinLength(5)] string Password);
 }
