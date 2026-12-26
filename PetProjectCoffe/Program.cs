@@ -1,17 +1,17 @@
 using Application.DependencyInjection;
 using Infrastructure;
+using PetProjectCoffe.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 
-builder.Services.AddControllers();
-builder.Services.AddOpenApi();
-
+builder.Services.AddWebApi();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -25,6 +25,7 @@ if (app.Environment.IsDevelopment())
 
 }
 
+
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
@@ -33,5 +34,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
-#warning Дописать глобальный обработчик событий
