@@ -15,7 +15,7 @@ namespace PetProjectCoffe.Middleware
 
         public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken ct)
         {
-            _logger.LogError(exception, $"Произошла ошибка: {exception.Message}");
+            _logger.LogError(exception, "Произошла ошибка: {Message}", exception.Message);
 
             int statusCode;
             string title;
