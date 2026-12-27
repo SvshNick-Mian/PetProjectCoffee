@@ -26,7 +26,6 @@ Currently, the project implements product catalog management and user authentica
 * [ ] Shopping cart and order checkout flow (`Orders`).
 * [ ] User balance top-up and balance-based order payments.
 * [ ] Cumulative loyalty discount system based on total spending.
-* [ ] Global exception handling and input DTO validation.
 * [ ] Unit tests for core business logic.
 
 ## Getting Started
