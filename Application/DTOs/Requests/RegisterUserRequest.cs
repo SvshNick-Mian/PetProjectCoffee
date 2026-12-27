@@ -6,7 +6,7 @@ using System.Text;
 namespace Application.DTOs.Requests
 {
     public record class RegisterUserRequest(
-        [Required] string Name,
-        [Required] string Email,
-        [Required] string Password);
+        [Required] [MaxLength(100)] string Name,
+        [Required] [MaxLength(255)] string Email,
+        [Required] [MinLength(5)] string Password);
 }
