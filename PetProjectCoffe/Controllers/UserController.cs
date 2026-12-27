@@ -36,7 +36,7 @@ namespace PetProjectCoffe.Controllers
         {
             var response = await _userService.LoginAsync(userRequest, ct);
 
-            return StatusCode(StatusCodes.Status200OK, response);
+            return Ok(response);
         }
 
     }
