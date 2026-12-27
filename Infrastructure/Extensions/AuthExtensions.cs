@@ -36,7 +36,7 @@ namespace Infrastructure.Extensions
 
                         ValidateIssuerSigningKey = true,
                         IssuerSigningKey = new SymmetricSecurityKey(
-                            Encoding.UTF8.GetBytes(jwtSettings.Secret)),
+                            Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
                     };
                 });
 

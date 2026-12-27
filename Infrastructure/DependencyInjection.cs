@@ -26,6 +26,8 @@ namespace Infrastructure
             services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
             services.AddSingleton<IJwtService, JwtService>();
 
+            services.AddSingleton<IPasswordHasher, PasswordHasher>();
+
             services.AddAuth(configuration);
 
             return services;
