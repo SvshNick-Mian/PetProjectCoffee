@@ -26,7 +26,7 @@ namespace Application.Services
         public async Task<DetailsProductResponseDto> AddAsync(AddProductRequestDto product, CancellationToken ct)
         {
             if(product is null)
-                throw new ArgumentNullException(nameof(product), "Данные имею значение null");
+                throw new BadRequestException("Данные имею значение null");
 
             var productToDb = new Product(product.Name, product.Description, product.Price, product.Discount, product.QuantityInStock);
 
@@ -40,7 +40,7 @@ namespace Application.Services
         public async Task DeleteByIdAsync(Guid id, CancellationToken ct)
         {
             if(id == Guid.Empty)
-                throw new ArgumentException($"Ошибка удаления, id пустой: {id}", nameof(id));
+                throw new BadRequestException($"Ошибка удаления, id пустой: {id}");
 
             int deletedRows = await _context.Products
                 .Where(p => p.Id == id)
@@ -51,25 +51,30 @@ namespace Application.Services
 
         }
 
-        public async Task<DetailsProductResponseDto?> GetByIdAsync(Guid id, CancellationToken ct)
+        public async Task<DetailsProductResponseDto> GetByIdAsync(Guid id, CancellationToken ct)
         {
             if (id == Guid.Empty)
-                throw new ArgumentException($"Ошибка id пустой: {id}", nameof(id));
+                throw new BadRequestException($"Ошибка id пустой: {id}");
 
-            return await _context.Products
+            var productFromDb = await _context.Products
                 .Where(p => p.Id == id)
                 .ProjectTo<DetailsProductResponseDto>(_mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync(ct);
+
+            if (productFromDb is null)
+                throw new NotFoundException("Продукта с указанным id нет в базе данных");
+
+            return productFromDb;
 
         }
 
         public async Task<DetailsProductResponseDto> UpdateAsync(Guid id, UpdateProductRequestDto product, CancellationToken ct)
         {
             if (id == Guid.Empty)
-                throw new ArgumentException($"Ошибка id пустой: {id}", nameof(id));
+                throw new BadRequestException($"Ошибка id пустой: {id}");
 
             if(product is null)
-                throw new ArgumentNullException(nameof(product), "Данные имеют значение null");
+                throw new BadRequestException("Данные имеют значение null");
 
             var productFromDb = await _context.Products.FindAsync([id], ct);
 

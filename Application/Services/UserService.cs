@@ -26,7 +26,7 @@ namespace Application.Services
         public async Task<AuthResponseDto> LoginAsync(LoginUserRequest loginUser, CancellationToken ct)
         {
             if(loginUser is null) 
-                throw new ArgumentNullException(nameof(loginUser), "Ошибка входа, данные имеют значение null");
+                throw new BadRequestException("Ошибка входа, данные имеют значение null");
 
             var userFromDb = await _context.Users
                 .AsNoTracking()
@@ -45,7 +45,7 @@ namespace Application.Services
         public async Task<UserDetailsResponse> RegisterAsync(RegisterUserRequest registerUser, CancellationToken ct)
         {
             if(registerUser is null)
-                throw new ArgumentNullException(nameof(registerUser), "Ошибка регистрации, данные имеют значение null");
+                throw new BadRequestException("Ошибка регистрации, данные имеют значение null");
 
             var normalizedEmail = registerUser.Email.Trim().ToLowerInvariant();
 
@@ -53,7 +53,7 @@ namespace Application.Services
                 .AnyAsync(u => u.Email == normalizedEmail, ct);
 
             if (emailExists)
-                throw new InvalidOperationException("Пользователь с таким Email уже существует.");
+                throw new ConflictException("Пользователь с таким Email уже существует.");
 
             var hashPassword = _passwordHasher.Hash(registerUser.Password);
 
