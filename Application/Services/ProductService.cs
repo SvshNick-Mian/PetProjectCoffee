@@ -17,12 +17,15 @@ namespace Application.Services
     {
         private readonly IApplicationDbContext _context;
         private readonly IMapper _mapper;
+        private readonly ILogger<ProductService> _logger;
 
-        public ProductService(IApplicationDbContext context, IMapper mapper)
+        public ProductService(IApplicationDbContext context, IMapper mapper, ILogger<ProductService> logger)
         {
             _context = context;
             _mapper = mapper;
+            _logger = logger;
         }
+
         public async Task<DetailsProductResponseDto> AddAsync(AddProductRequestDto product, CancellationToken ct)
         {
             if(product is null)
@@ -33,6 +36,8 @@ namespace Application.Services
             _context.Products.Add(productToDb);
             await _context.SaveChangesAsync(ct);
 
+            _logger.LogInformation("Создан новый товар {ProductId} ({ProductName}) по цене {Price}", 
+                productToDb.Id, productToDb.Name, productToDb.Price);
 
             return _mapper.Map<DetailsProductResponseDto>(productToDb);
         }
@@ -48,6 +53,8 @@ namespace Application.Services
 
             if (deletedRows == 0)
                 throw new NotFoundException($"Товар с ID {id} не найден");
+
+            _logger.LogInformation("Товар {ProductId} удален из базы данных", id);
 
         }
 
@@ -84,6 +91,8 @@ namespace Application.Services
             productFromDb.UpdateDetails(product.Name, product.Description, product.Price, product.Discount, product.QuantityInStock);
 
             await _context.SaveChangesAsync(ct);
+
+            _logger.LogInformation("Товар {ProductId} изменен. цена: {price}, название {name}", id, product.Price, product.Name);
 
             return _mapper.Map<DetailsProductResponseDto>(productFromDb);
         }

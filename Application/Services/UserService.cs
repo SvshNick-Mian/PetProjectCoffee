@@ -7,6 +7,7 @@ using Domain.Entities;
 using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Application.Common.Exceptions;
+using Microsoft.Extensions.Logging;
 
 namespace Application.Services
 {
@@ -16,13 +17,17 @@ namespace Application.Services
         private readonly IMapper _mapper;
         private readonly IPasswordHasher _passwordHasher;
         private readonly IJwtService _jwtService;
-        public UserService(IApplicationDbContext context, IMapper mapper, IPasswordHasher passwordHasher, IJwtService jwtService)
+        private readonly ILogger<UserService> _logger;
+
+        public UserService(IApplicationDbContext context, IMapper mapper, IPasswordHasher passwordHasher, IJwtService jwtService, ILogger<UserService> logger)
         {
             _context = context;
             _mapper = mapper;
             _passwordHasher = passwordHasher;
             _jwtService = jwtService;
+            _logger = logger;
         }
+
         public async Task<AuthResponseDto> LoginAsync(LoginUserRequest loginUser, CancellationToken ct)
         {
             if(loginUser is null) 
@@ -38,6 +43,8 @@ namespace Application.Services
             }
 
             var jwtToken = _jwtService.GenerateToken(userFromDb);
+
+            _logger.LogInformation("Пользователь {LoggedInUserId} ({Email}) успешно вошел в систему", userFromDb.Id, userFromDb.Email);
 
             return new AuthResponseDto(jwtToken, userFromDb.Id, userFromDb.Name, userFromDb.Email, userFromDb.Balance, userFromDb.Discount, userFromDb.Role);
         }
@@ -61,6 +68,8 @@ namespace Application.Services
 
             _context.Users.Add(userToDb);
             await _context.SaveChangesAsync(ct);
+
+            _logger.LogInformation("Пользователь {UserId} ({Email}) успешно зарегистрирован", userToDb.Id, userToDb.Email);
 
             return _mapper.Map<UserDetailsResponse>(userToDb);
         }
