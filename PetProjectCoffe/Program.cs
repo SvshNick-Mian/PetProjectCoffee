@@ -1,6 +1,7 @@
 using Application.DependencyInjection;
 using Infrastructure;
 using PetProjectCoffe.DependencyInjection;
+using PetProjectCoffe.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddWebApi();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
+
+builder.AddSerilogLogging();
 
 var app = builder.Build();
 
@@ -30,6 +33,8 @@ app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseUserLogging();
 
 app.MapControllers();
 

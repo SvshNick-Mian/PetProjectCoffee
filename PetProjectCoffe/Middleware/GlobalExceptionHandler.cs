@@ -1,6 +1,8 @@
 ﻿using Application.Common.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Serilog.Core;
+using System.Security.Claims;
 
 namespace PetProjectCoffe.Middleware
 {
@@ -15,8 +17,6 @@ namespace PetProjectCoffe.Middleware
 
         public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken ct)
         {
-            _logger.LogError(exception, "Произошла ошибка: {Message}", exception.Message);
-
             int statusCode;
             string title;
             string detail;
@@ -53,6 +53,18 @@ namespace PetProjectCoffe.Middleware
                     detail = "Произошла непредвиденная ошибка. Попробуйте позже.";
                     break;
             }
+
+            var userId = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier)
+             ?? httpContext.User.FindFirstValue("sub")
+             ?? "Anonymous";
+
+
+            if (statusCode >= StatusCodes.Status500InternalServerError)
+                _logger.LogError(exception, "Непредвиденная ошибка сервера: {Message}", exception.Message);
+            
+            else
+                _logger.LogWarning("Бизнес-ошибка ({StatusCode}): {Message}", statusCode, exception.Message);
+
 
             httpContext.Response.StatusCode = statusCode;
 
