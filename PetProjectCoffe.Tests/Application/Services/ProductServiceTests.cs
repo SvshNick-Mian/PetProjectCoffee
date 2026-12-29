@@ -59,13 +59,13 @@ namespace PetProjectCoffe.Tests.Application.Services
 
 
         [Fact]
-        public async Task DeleteAsync_WhenIdIsEmpty_ThrowBadRequestException()
+        public async Task DeleteByIdAsync_WhenIdIsEmpty_ThrowBadRequestException()
         {
             await Assert.ThrowsAsync<BadRequestException>(() =>
             _productService.DeleteByIdAsync(Guid.Empty, CancellationToken.None));
         }
         [Fact]
-        public async Task DeleteAsync_WhenProductNotFound_ThrowNotFoundException()
+        public async Task DeleteByIdAsync_WhenProductNotFound_ThrowNotFoundException()
         {
             await Assert.ThrowsAsync<NotFoundException>(() =>
             _productService.DeleteByIdAsync(Guid.NewGuid(), CancellationToken.None));
