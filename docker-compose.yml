@@ -27,6 +27,8 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=coffe_db;Username=postgres;Password=coffe_password"
       JwtSettings__SecretKey: "super_secret_jwt_key_for_docker_minimum_32_chars_long!"
+      Seed__AdminEmail: "admin@coffe.local"
+      Seed__AdminPassword: "Admin123!"
     depends_on:
       db:
         condition: service_healthy
