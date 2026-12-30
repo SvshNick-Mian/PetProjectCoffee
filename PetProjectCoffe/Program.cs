@@ -1,6 +1,7 @@
 using Application.DependencyInjection;
 using Infrastructure;
 using PetProjectCoffe.DependencyInjection;
+using PetProjectCoffe.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
 
 var app = builder.Build();
+
+await app.ApplyMigrationsAsync();
 
 app.UseExceptionHandler();
 
