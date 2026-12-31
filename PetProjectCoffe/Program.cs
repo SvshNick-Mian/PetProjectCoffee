@@ -10,6 +10,8 @@ builder.Services.AddWebApi();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
 
+builder.AddSerilogLogging();
+
 var app = builder.Build();
 
 await app.ApplyMigrationsAsync();
@@ -34,6 +36,8 @@ app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseUserLogging();
 
 app.MapControllers();
 

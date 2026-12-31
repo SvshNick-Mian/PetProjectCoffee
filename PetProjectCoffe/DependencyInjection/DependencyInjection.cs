@@ -1,5 +1,7 @@
 ﻿using Microsoft.OpenApi;
 using PetProjectCoffe.Middleware;
+using Serilog;
+using Serilog.Events;
 
 namespace PetProjectCoffe.DependencyInjection
 {
@@ -39,6 +41,26 @@ namespace PetProjectCoffe.DependencyInjection
             });
 
             return services;
+        }
+        public static WebApplicationBuilder AddSerilogLogging(this WebApplicationBuilder builder)
+        {
+            builder.Host.UseSerilog((context, configuration) =>
+            {
+                configuration
+                    .ReadFrom.Configuration(context.Configuration)
+                    .Enrich.FromLogContext()
+                    .WriteTo.Console(
+                        outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] [User:{UserId}] {Message:lj}{NewLine}{Exception}")
+                    .WriteTo.File(
+                        path: "logs/app-.log",
+                        rollingInterval: RollingInterval.Day,
+                        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{Level:u3}] [User:{UserId}] {Message:lj}{NewLine}{Exception}")
+                    .MinimumLevel.Information()
+                    .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
+                    .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Warning);
+            });
+
+            return builder;
         }
     }
 }
