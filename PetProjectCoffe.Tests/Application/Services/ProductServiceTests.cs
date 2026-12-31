@@ -6,6 +6,9 @@ using Domain.Entities;
 using Infrastructure.Data;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
 using PetProjectCoffe.Tests.Common;
 using System;
 using System.Collections.Generic;
@@ -18,6 +21,7 @@ namespace PetProjectCoffe.Tests.Application.Services
         private readonly SqliteConnection _connection;
         private readonly ApplicationDbContext _context;
         private readonly IMapper _mapper = MapperFactory.Create();
+        private readonly ILogger<ProductService> _logger = NullLogger<ProductService>.Instance;
 
         private readonly ProductService _productService;
 
@@ -33,7 +37,7 @@ namespace PetProjectCoffe.Tests.Application.Services
             _context = new ApplicationDbContext(options);
             _context.Database.EnsureCreated();
 
-            _productService = new ProductService(_context, _mapper);
+            _productService = new ProductService(_context, _mapper, _logger);
 
         }
         [Fact]

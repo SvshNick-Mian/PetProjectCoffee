@@ -3,10 +3,13 @@ using Application.DTOs.Requests;
 using Application.Interfaces;
 using Application.Services;
 using AutoMapper;
+using Castle.Core.Logging;
 using Domain.Entities;
 using Domain.Enums;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using PetProjectCoffe.Tests.Common;
 using System;
@@ -21,6 +24,7 @@ namespace PetProjectCoffe.Tests.Application.Services
         private readonly IMapper _mapper = MapperFactory.Create();
         private readonly Mock<IPasswordHasher> _passwordHasherMock = new();
         private readonly Mock<IJwtService> _jwtServiceMock = new();
+        private readonly ILogger<UserService> _logger = NullLogger<UserService>.Instance;
 
         private readonly UserService _userService;
 
@@ -36,7 +40,8 @@ namespace PetProjectCoffe.Tests.Application.Services
                 _context, 
                 _mapper,
                 _passwordHasherMock.Object,
-                _jwtServiceMock.Object
+                _jwtServiceMock.Object,
+                _logger
                 );
         }
 
