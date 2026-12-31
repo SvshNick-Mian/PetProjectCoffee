@@ -35,11 +35,11 @@ namespace Application.Services
 
             var userFromDb = await _context.Users
                 .AsNoTracking()
-                .FirstOrDefaultAsync(u => u.Email.Trim().ToLower() == loginUser.Email, ct);
+                .FirstOrDefaultAsync(u => u.Email.Trim().ToLower() == loginUser.Email.Trim().ToLower(), ct);
 
             if (userFromDb is null || !_passwordHasher.Verify(loginUser.Password, userFromDb.PasswordHash))
             {
-                throw new Common.Exceptions.UnauthorizedException("Неверный email или пароль.");
+                throw new UnauthorizedException("Неверный email или пароль.");
             }
 
             var jwtToken = _jwtService.GenerateToken(userFromDb);

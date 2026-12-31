@@ -87,5 +87,6 @@ namespace Domain.Entities
 
             Balance -= amount;
         }
+
     }
 }

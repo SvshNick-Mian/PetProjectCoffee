@@ -18,19 +18,17 @@ namespace PetProjectCoffe.DependencyInjection
             {
                 options.AddDocumentTransformer((document, context, cancellationToken) =>
                 {
-                    var scheme = new OpenApiSecurityScheme
+                    document.Components ??= new OpenApiComponents();
+                    document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+
+                    document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
                     {
                         Type = SecuritySchemeType.Http,
                         Scheme = "bearer",
                         BearerFormat = "JWT",
                         In = ParameterLocation.Header,
-                        Name = "Authorization",
-                        Description = "Вставь свой JWT токен (без слова Bearer)"
+                        Description = "Вставьте JWT-токен (без слова Bearer)"
                     };
-
-                    document.Components ??= new OpenApiComponents();
-                    document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
-                    document.Components.SecuritySchemes["Bearer"] = scheme;
 
                     document.Security ??= [];
                     document.Security.Add(new OpenApiSecurityRequirement
@@ -41,8 +39,6 @@ namespace PetProjectCoffe.DependencyInjection
                     return Task.CompletedTask;
                 });
             });
-
-
 
             return services;
         }
